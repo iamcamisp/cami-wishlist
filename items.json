@@ -92,6 +92,19 @@
       "size": "XS",
       "color": "Black",
       "last_checked": "2026-11-05"
+    },
+    {
+      "name": "Lane Marinho Gal Flat Vermelho (size 37)",
+      "best_price_chf": null,
+      "best_url": "https://www.lanemarinho.com/product-page/49",
+      "best_store": "Lane Marinho — R$ 1.550",
+      "image_url": "https://static.wixstatic.com/media/50c3fb_dc539c88186d42108401c41a53d1c3da~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg",
+      "manual": true,
+      "size": "37",
+      "color": "Vermelho",
+      "original_price": 1550,
+      "original_currency": "BRL",
+      "last_checked": "2026-11-14"
     }
   ]
 }
