@@ -1,0 +1,10 @@
+{
+  "base": "EUR",
+  "date": "2026-11-13",
+  "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+  "rates": {
+    "EUR": 1,
+    "CHF": 0.9266,
+    "BRL": 6.2595
+  }
+}

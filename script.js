@@ -1,9 +1,39 @@
-const fmtCHF = (n) =>
+const fmtMoney = (n, currency) =>
   new Intl.NumberFormat("de-CH", {
-    style: "currency",
-    currency: "CHF",
-    maximumFractionDigits: 2,
+    style: "currency", currency,
+    minimumFractionDigits: 2, maximumFractionDigits: 2,
   }).format(n);
+
+let FX = { rates: { EUR: 1 } };
+
+function sourcePrice(item) {
+  if (Number.isFinite(item.best_price_chf) && item.best_price_chf >= 0) {
+    return { amount: item.best_price_chf, currency: "CHF" };
+  }
+  if (Number.isFinite(item.original_price) && item.original_price >= 0 &&
+      typeof item.original_currency === "string") {
+    return { amount: item.original_price, currency: item.original_currency.toUpperCase() };
+  }
+  return null;
+}
+
+function priceIn(item, currency) {
+  const source = sourcePrice(item);
+  if (!source) return null;
+  if (source.currency === currency) return source.amount;
+  const from = FX.rates[source.currency];
+  const to = FX.rates[currency];
+  if (!(from > 0) || !(to > 0)) return null;
+  return source.amount / from * to;
+}
+
+function displayPrice(item, currency) {
+  const amount = priceIn(item, currency);
+  if (amount === null) return "Price unavailable";
+  const approximate = sourcePrice(item).currency !== currency ? "≈ " : "";
+  const from = /\bfrom\b/i.test(item.best_store || "") ? "from " : "";
+  return from + approximate + fmtMoney(amount, currency);
+}
 
 const fmtDate = (iso) => {
   if (!iso) return "";
@@ -18,7 +48,15 @@ async function load() {
   const meta = document.getElementById("meta");
   try {
     const res = await fetch(`items.json?v=${Date.now()}`);
+    if (!res.ok) throw new Error("Could not load wishlist");
     DATA = await res.json();
+    try {
+      const ratesResponse = await fetch("exchange-rates.json");
+      if (!ratesResponse.ok) throw new Error("Could not load exchange rates");
+      FX = await ratesResponse.json();
+    } catch (error) {
+      console.warn(error);
+    }
     render();
   } catch (err) {
     grid.innerHTML = `<p class="loading">Could not load list.</p>`;
@@ -29,34 +67,39 @@ async function load() {
   if (DATA.last_updated) {
     meta.textContent = `Prices last refreshed ${fmtDate(DATA.last_updated)}.`;
   }
+  if (FX.date) {
+    meta.append(document.createTextNode(` Converted prices are estimates using ECB rates from ${fmtDate(FX.date)}; checkout prices may vary.`));
+  }
 }
 
-function sortItems(items, mode) {
+function sortItems(items, mode, currency = "CHF") {
   const arr = items.slice();
-  const price = (it) => (it.best_price_chf != null ? it.best_price_chf : Infinity);
-  switch (mode) {
-    case "price-asc":
-      return arr.sort((a, b) => price(a) - price(b));
-    case "price-desc":
-      return arr.sort((a, b) => price(b) - price(a));
-    case "name":
-      return arr.sort((a, b) => a.name.localeCompare(b.name, "en"));
-    default:
-      return arr;
-  }
+  if (mode === "name") return arr.sort((a, b) => a.name.localeCompare(b.name, "en"));
+  if (mode !== "price-asc" && mode !== "price-desc") return arr;
+  return arr.sort((a, b) => {
+    const aPrice = priceIn(a, currency);
+    const bPrice = priceIn(b, currency);
+    if (aPrice === null && bPrice === null) return 0;
+    if (aPrice === null) return 1;
+    if (bPrice === null) return -1;
+    return mode === "price-asc" ? aPrice - bPrice : bPrice - aPrice;
+  });
 }
 
 function render() {
   const grid = document.getElementById("grid");
   const mode = document.getElementById("sort").value;
-  const items = sortItems(DATA.items || [], mode);
+  const currency = document.getElementById("currency").value;
+  const secondaryCurrency = currency === "CHF" ? "EUR" : "CHF";
+  const items = sortItems(DATA.items || [], mode, currency);
   if (!items.length) {
     grid.innerHTML = `<p class="loading">No items yet.</p>`;
     return;
   }
   grid.innerHTML = items
     .map((it) => {
-      const best = it.best_price_chf != null ? fmtCHF(it.best_price_chf) : "—";
+      const best = displayPrice(it, currency);
+      const secondary = displayPrice(it, secondaryCurrency);
       const store = it.best_store ? `at ${escape(it.best_store)}` : "";
       // Price-searched (non-manual) items link to a Google search of the product;
       // manual items (vouchers, specific shop pages) keep their direct link.
@@ -71,7 +114,8 @@ function render() {
           ${image}
           <div class="name">${escape(it.name)}</div>
           <div class="prices">
-            <span class="best">${best}</span>
+            <span class="best">${escape(best)}</span>
+            <span class="secondary-price">${escape(secondary)}</span>
           </div>
           <div class="store">${store}</div>
           <a class="button" href="${escapeAttr(url)}" target="_blank" rel="noopener">View deal →</a>
@@ -93,4 +137,5 @@ function escapeAttr(s) {
 }
 
 document.getElementById("sort").addEventListener("change", render);
+document.getElementById("currency").addEventListener("change", render);
 load();

@@ -232,3 +232,8 @@ footer {
   .card .store { font-size: 0.7rem; letter-spacing: 0.1em; }
   .card a.button { font-size: 0.72rem; padding: 8px 0; }
 }
+
+/* Keep both currencies legible on narrow cards and mobile controls. */
+.controls { flex-wrap: wrap; }
+.card .prices { flex-direction: column; gap: 2px; align-items: flex-start; }
+.card .secondary-price { color: var(--muted); font-size: 0.85rem; }

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=dual-currency" />
 </head>
 <body>
   <header>
@@ -17,6 +17,11 @@
   </header>
 
   <div class="controls">
+    <label for="currency">Currency</label>
+    <select id="currency">
+      <option value="CHF" selected>CHF</option>
+      <option value="EUR">EUR</option>
+    </select>
     <label for="sort">Sort by</label>
     <select id="sort">
       <option value="price-asc" selected>Price ↑</option>
@@ -34,6 +39,6 @@
     <p id="meta"></p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=dual-currency"></script>
 </body>
 </html>
