@@ -65,7 +65,8 @@ async function load() {
     grid.setAttribute("aria-busy", "false");
   }
   if (DATA.last_updated) {
-    meta.textContent = `Prices last refreshed ${fmtDate(DATA.last_updated)}.`;
+    const verifiedCount = (DATA.items || []).filter(it => it.last_checked === DATA.last_updated && it.refresh_status !== "unverified").length;
+    meta.textContent = `Price check ${fmtDate(DATA.last_updated)}: ${verifiedCount} of ${DATA.items.length} prices verified. Other items retain previous prices.`;
   }
   if (FX.date) {
     meta.append(document.createTextNode(` Converted prices are estimates using ECB rates from ${fmtDate(FX.date)}; checkout prices may vary.`));
@@ -118,6 +119,8 @@ function render() {
             <span class="secondary-price">${escape(secondary)}</span>
           </div>
           <div class="store">${store}</div>
+          ${it.price_note ? `<div class="secondary-price">${escape(it.price_note)}</div>` : ""}
+          ${it.last_checked ? `<div class="secondary-price">Price checked ${escape(fmtDate(it.last_checked))}</div>` : ""}
           <a class="button" href="${escapeAttr(url)}" target="_blank" rel="noopener">View deal →</a>
         </article>
       `;
