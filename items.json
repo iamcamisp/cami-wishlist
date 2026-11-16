@@ -105,6 +105,18 @@
       "original_price": 1550,
       "original_currency": "BRL",
       "last_checked": "2026-11-14"
+    },
+    {
+      "name": "KODAK Step portable photo printer travel set (black)",
+      "best_price_chf": null,
+      "best_url": "https://www.amazon.de/dp/B08T6B62LF",
+      "best_store": "Amazon.de — from €94.99",
+      "image_url": "https://m.media-amazon.com/images/I/817zL+MQfWL._AC_SL1500_.jpg",
+      "manual": true,
+      "color": "Black",
+      "original_price": 94.99,
+      "original_currency": "EUR",
+      "last_checked": "2026-11-14"
     }
   ]
 }
