@@ -1,7 +1,7 @@
 {
   "owner": "Cami",
   "currency": "CHF",
-  "last_updated": "2026-11-16",
+  "last_updated": "2026-11-23",
   "items": [
     {
       "name": "Massage Voucher",
@@ -10,9 +10,10 @@
       "best_store": "VanMa Beauty",
       "image_url": "https://cdn1.treatwell.net/images/view/v2.i12888816.w1080.h720.xB9AE08F9/",
       "manual": true,
-      "last_attempted": "2026-11-16",
-      "refresh_status": "verified",
-      "last_checked": "2026-11-16"
+      "last_attempted": "2026-11-23",
+      "refresh_status": "unverified",
+      "last_checked": "2026-11-16",
+      "price_note": "Previous price; the current massage-voucher price could not be reverified."
     },
     {
       "name": "Gesichtsbehandlung - Reinigung",
@@ -21,18 +22,18 @@
       "best_store": "VanMa Beauty",
       "image_url": "https://cdn1.treatwell.net/images/view/v2.i12888816.w1080.h720.xB9AE08F9/",
       "manual": true,
-      "last_attempted": "2026-11-16",
+      "last_attempted": "2026-11-23",
       "refresh_status": "unverified",
       "price_note": "Previous price; the current cleansing-treatment price could not be verified."
     },
     {
       "name": "Sonos Sub Mini (Black)",
-      "best_price_chf": 449,
-      "best_url": "https://www.brack.ch/sonos-subwoofer-sub-mini-schwarz-1448448",
-      "best_store": "Brack",
-      "last_checked": "2026-11-16",
+      "best_price_chf": 318,
+      "best_url": "https://www.digitec.ch/en/s1/product/sonos-sub-mini-15240-mm-active-subwoofers-22142620",
+      "best_store": "Digitec",
+      "last_checked": "2026-11-23",
       "image_url": "https://imgsrv.toppreise.ch/img/704625/360-c6b9d5",
-      "last_attempted": "2026-11-16",
+      "last_attempted": "2026-11-23",
       "refresh_status": "verified"
     },
     {
@@ -42,7 +43,7 @@
       "best_store": "Amazon.de",
       "last_checked": "2026-08-31",
       "image_url": "https://upload.wikimedia.org/wikipedia/en/2/2d/After_the_Gold_Rush.jpg",
-      "last_attempted": "2026-11-16",
+      "last_attempted": "2026-11-23",
       "refresh_status": "unverified",
       "price_note": "Previous price; Amazon's current offer combines new and used copies."
     },
@@ -54,30 +55,29 @@
       "last_checked": "2026-06-03",
       "image_url": "https://cdn.vnda.com.br/thezion/2023/04/11/9_4_0_054_Foto2004042023201420262004201.jpg?v=1681215861",
       "manual": true,
-      "last_attempted": "2026-11-16",
+      "last_attempted": "2026-11-23",
       "refresh_status": "unverified",
       "price_note": "Previous price; the retailer did not expose a verifiable price."
     },
     {
       "name": "New Balance 530 MR530CK (grey, size 38)",
-      "best_price_chf": 105,
+      "best_price_chf": 140,
       "best_url": "https://www.galaxus.ch/de/s8/product/new-balance-mr530ck-38-sneakers-35908232",
       "best_store": "Galaxus",
-      "last_checked": "2026-08-31",
+      "last_checked": "2026-11-23",
       "image_url": "https://img01.ztat.net/article/spp-media-p1/194c5f2249264083a51281ab12da3155/9ea44f3b41c749dbb8ac6497f10beede.jpg?imwidth=1800&filter=packshot",
-      "last_attempted": "2026-11-16",
-      "refresh_status": "unverified",
-      "price_note": "Previous price; a current size 38 offer could not be verified."
+      "last_attempted": "2026-11-23",
+      "refresh_status": "verified"
     },
     {
       "name": "TWHEELS Dumbbell with walnut wood stand (20 kg)",
       "best_price_chf": 235,
       "best_url": "https://twheels.ch/en/products/hantel-holz-staender",
       "best_store": "TWHEELS",
-      "last_checked": "2026-11-16",
+      "last_checked": "2026-11-23",
       "image_url": "https://cdn.shopify.com/s/files/1/0918/2743/7948/files/hantel-holz-stander-5538098.png?v=1756217007",
       "manual": true,
-      "last_attempted": "2026-11-16",
+      "last_attempted": "2026-11-23",
       "refresh_status": "verified"
     },
     {
@@ -88,8 +88,9 @@
       "last_checked": "2026-11-16",
       "image_url": "https://asset.swarovski.com/images/%24size_1450/t_swa002/c_scale%2Cdpr_1.0%2Cf_auto%2Cw_375/5714333_ms1/matrix-ring--baguette-schliff--wei%C3%9F--silberfarbenes-finish-swarovski-5714333.jpg",
       "manual": true,
-      "last_attempted": "2026-11-16",
-      "refresh_status": "verified"
+      "last_attempted": "2026-11-23",
+      "refresh_status": "unverified",
+      "price_note": "Previous price; the retailer blocked verification of the current offer."
     },
     {
       "name": "Jonak CELIMENE lace-up boots (black leather, size 39)",
@@ -102,21 +103,21 @@
       "original_price": 185,
       "original_currency": "EUR",
       "last_checked": "2026-11-16",
-      "last_attempted": "2026-11-16",
-      "refresh_status": "verified",
-      "price_note": "Size 39 currently unavailable."
+      "last_attempted": "2026-11-23",
+      "refresh_status": "unverified",
+      "price_note": "Previous price; size 39 availability could not be verified."
     },
     {
       "name": "Icebreaker Damen Merino Blend 800 RealFleece Jacke (XS, Black)",
-      "best_price_chf": 228.95,
+      "best_price_chf": 213.7,
       "best_url": "https://www.bergzeit.ch/p/icebreaker-damen-merino-blend-800-realfleece-jacke/1140233/#itemId=1140233-010",
       "best_store": "Bergzeit",
       "image_url": "https://static.bergzeit.com/product_gallery_regular/1140233-010_pic1.jpg",
       "manual": true,
       "size": "XS",
       "color": "Black",
-      "last_checked": "2026-11-16",
-      "last_attempted": "2026-11-16",
+      "last_checked": "2026-11-23",
+      "last_attempted": "2026-11-23",
       "refresh_status": "verified"
     },
     {
@@ -131,27 +132,28 @@
       "original_price": 1550,
       "original_currency": "BRL",
       "last_checked": "2026-11-16",
-      "last_attempted": "2026-11-16",
-      "refresh_status": "verified"
+      "last_attempted": "2026-11-23",
+      "refresh_status": "unverified",
+      "price_note": "Previous price; the retailer product page is unavailable."
     },
     {
       "name": "KODAK Step portable photo printer travel set (black)",
       "best_price_chf": null,
       "best_url": "https://www.amazon.de/dp/B08T6B62LF",
-      "best_store": "Amazon.de — from €94.99",
+      "best_store": "Amazon.de — from €75.99",
       "image_url": "https://m.media-amazon.com/images/I/817zL+MQfWL._AC_SL1500_.jpg",
       "manual": true,
       "color": "Black",
-      "original_price": 94.99,
+      "original_price": 75.99,
       "original_currency": "EUR",
-      "last_checked": "2026-11-16",
-      "last_attempted": "2026-11-16",
+      "last_checked": "2026-11-23",
+      "last_attempted": "2026-11-23",
       "refresh_status": "verified"
     }
   ],
   "refresh_summary": {
-    "date": "2026-11-16",
-    "verified": 8,
+    "date": "2026-11-23",
+    "verified": 5,
     "total": 12
   }
 }
